@@ -3,9 +3,20 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 
 export default function Home() {
+  const navigate = useNavigate();
   const [settings, setSettings] = useState({ homeDescription:"", weekSummary:"" });
   const [editing, setEditing] = useState(false);
   const [weekEvents, setWeekEvents] = useState([]);
+
+  const isLoggedIn = !!localStorage.getItem("token");
+
+  // Helper function to handle protected navigation
+  function handleProtectedNavigation(e, path) {
+    if (!isLoggedIn) {
+      e.preventDefault();
+      navigate("/login");
+    }
+  }
 
   const load = async () => {
     const s = await api.get("/api/settings").then(r=>r.data);
@@ -183,6 +194,7 @@ export default function Home() {
               </h2>
               <Link 
                 to="/events" 
+                onClick={(e) => handleProtectedNavigation(e, '/events')}
                 className="text-blue-400 hover:text-purple-400 font-semibold transition-colors duration-200 flex items-center group"
               >
                 View All
@@ -249,6 +261,15 @@ export default function Home() {
 
 function HeaderNav() {
   const navigate = useNavigate();
+  const isLoggedIn = !!localStorage.getItem("token");
+  
+  // Helper function to handle protected navigation
+  const handleProtectedNavigation = (e, path) => {
+    if (!isLoggedIn) {
+      e.preventDefault();
+      navigate("/login");
+    }
+  };
   
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -291,6 +312,7 @@ function HeaderNav() {
           <div className="flex items-center gap-2">
             <Link 
               to="/dashboard" 
+              onClick={(e) => handleProtectedNavigation(e, '/dashboard')}
               className="group px-4 py-2 bg-slate-800/50 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-purple-600/20 border border-slate-600/50 hover:border-blue-500/50 rounded-lg text-slate-300 hover:text-white transition-all duration-300 transform hover:scale-105 font-medium"
             >
               <span className="flex items-center gap-2">
@@ -303,6 +325,7 @@ function HeaderNav() {
             
             <Link 
               to="/events" 
+              onClick={(e) => handleProtectedNavigation(e, '/events')}
               className="group px-4 py-2 bg-slate-800/50 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-purple-600/20 border border-slate-600/50 hover:border-blue-500/50 rounded-lg text-slate-300 hover:text-white transition-all duration-300 transform hover:scale-105 font-medium"
             >
               <span className="flex items-center gap-2">

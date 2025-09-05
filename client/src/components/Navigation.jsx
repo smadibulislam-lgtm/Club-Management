@@ -36,6 +36,14 @@ export default function Navigation() {
     navigate("/login");
   };
 
+  // Helper function to handle protected navigation
+  const handleProtectedNavigation = (e, path) => {
+    if (!isLoggedIn) {
+      e.preventDefault();
+      navigate("/login");
+    }
+  };
+
   // Helper function to check if path is active
   const isActiveSection = (paths) => {
     return paths.some(path => location.pathname.startsWith(path));
@@ -91,6 +99,7 @@ export default function Navigation() {
             {/* Dashboard */}
             <Link 
               to="/dashboard" 
+              onClick={(e) => handleProtectedNavigation(e, '/dashboard')}
               className={`px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center space-x-2 ${
                 isActiveSection(['/dashboard', '/admin']) 
                   ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' 
@@ -121,6 +130,7 @@ export default function Navigation() {
             {/* Activities */}
             <Link 
               to="/events" 
+              onClick={(e) => handleProtectedNavigation(e, '/events')}
               className={`px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center space-x-2 ${
                 isActiveSection(['/events', '/slots']) 
                   ? 'bg-pink-500/20 text-pink-300 border border-pink-500/30' 
@@ -295,7 +305,11 @@ export default function Navigation() {
               <Link to="/" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
                 🏠 Home
               </Link>
-              <Link to="/dashboard" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
+              <Link 
+                to="/dashboard" 
+                onClick={(e) => handleProtectedNavigation(e, '/dashboard')}
+                className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200"
+              >
                 📊 Dashboard
               </Link>
               <Link to="/members" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
@@ -304,10 +318,18 @@ export default function Navigation() {
               <Link to="/clubs" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
                 🏢 Clubs
               </Link>
-              <Link to="/events" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
+              <Link 
+                to="/events" 
+                onClick={(e) => handleProtectedNavigation(e, '/events')}
+                className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200"
+              >
                 📅 Events
               </Link>
-              <Link to="/slots" className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200">
+              <Link 
+                to="/slots" 
+                onClick={(e) => handleProtectedNavigation(e, '/slots')}
+                className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-xl transition-all duration-200"
+              >
                 🕒 Slots
               </Link>
               
