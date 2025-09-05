@@ -1,7 +1,4 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Navigation from "./components/Navigation";
-import Breadcrumbs from "./components/Breadcrumbs";
-import SubNavigation from "./components/SubNavigation";
 import Login from "./pages/login.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -66,10 +63,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-        <Navigation />
-        <Breadcrumbs />
-        <SubNavigation />
-        
         <main className="relative z-10">
           <Routes>
             <Route path="/" element={<Home />} />
